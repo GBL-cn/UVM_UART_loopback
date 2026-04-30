@@ -26,12 +26,17 @@ initial begin
   $dumpvars(0, top_tb);
 end
 
+/*
 initial begin 
 	my_driver drv;
 	drv = new("drv",null);
 	drv.main_phase(null);
 	$finish();
 end
+*/
+initial begin
+	run_test("my_driver");
+end 
 
 initial begin
 	clk = 0;

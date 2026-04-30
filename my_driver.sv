@@ -1,14 +1,17 @@
 `include "uvm_macros.svh"
 import uvm_pkg::*;
 
-class my_driver extends uvm_driver;	//?????
+class my_driver extends uvm_driver;	//class
+	`uvm_component_utils(my_driver)		//utils
 	function new(string name = "my_driver", uvm_component parent = null);
-		super.new(name,parent);	//????????
+		super.new(name,parent);					//new
+		`uvm_info("my_driver","new is called",UVM_LOW);
 	endfunction
-	extern virtual task main_phase(uvm_phase phase);	//??????
+	extern virtual task main_phase(uvm_phase phase);	//main_phase
 endclass
 
 task my_driver::main_phase(uvm_phase phase);
+	`uvm_info("my_driver","main_phase is called",UVM_LOW);
 	top_tb.rxd <= 8'd0;
 	top_tb.rxd_dv <= 1'b0;
 	while(!top_tb.rst_n)		
