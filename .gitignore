@@ -1,0 +1,13 @@
+#仿真生成文件
+csrc/
+novas.conf
+novas.rc
+simv
+simv.daidir/
+ucli.key
+vc_hdrs.h
+verdiLog/
+vfastLog/
+wave.vcd
+wave.vcd.fsdb
+

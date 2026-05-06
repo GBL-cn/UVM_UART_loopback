@@ -53,18 +53,16 @@ initial begin
 	$finish();
 end
 */
-/*//factory机制，实例化并自动执行
+//factory机制，实例化并自动执行
 initial begin
 	run_test("my_driver");	//实例名字是uvm_test_top
 end 
-*/
+
 //config_db机制set寄信操作
 initial begin
 	//把input_if发送给uvm_test_top
 	uvm_config_db#(virtual my_if)::set(null,"uvm_test_top","vif",input_if);
 //	uvm_config_db#(virtual my_if)::set(null,"uvm_test_top","vif2",output_if);
-	//必须先寄信再实例化，不能并行
-	run_test("my_driver");	//实例名字是uvm_test_top
 end
 //时钟
 initial begin

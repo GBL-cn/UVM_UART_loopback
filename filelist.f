@@ -5,7 +5,8 @@
 dut.sv
 
 # 验证平台文件
+my_if.sv
+my_transaction.sv
 my_driver.sv
 top_tb.sv
-my_if.sv
 
