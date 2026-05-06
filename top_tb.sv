@@ -27,16 +27,6 @@ dut my_dut(
 	.txd(output_if.data),
 	.txd_en(output_if.valid)
 );
-/*//dut例化
-dut my_dut(
-	.clk(clk),
-	.rst_n(rst_n),
-	.rxd(rxd),
-	.rxd_dv(rxd_dv),
-	.txd(txd),
-	.txd_en(txd_en)
-);
-*/
 //用于生成波形
 initial begin
   $dumpfile("wave.vcd");
@@ -44,24 +34,15 @@ initial begin
 //	$dumpvars(0, top_tb.input_if);
 //	$dumpvars(0, top_tb.output_if);
 end
-
-/*//实例化类
-initial begin 
-	my_driver drv;
-	drv = new("drv",null);
-	drv.main_phase(null);
-	$finish();
-end
-*/
 //factory机制，实例化并自动执行
 initial begin
-	run_test("my_driver");	//实例名字是uvm_test_top
+	run_test("my_env");	//实例名字是uvm_test_top
 end 
 
 //config_db机制set寄信操作
 initial begin
 	//把input_if发送给uvm_test_top
-	uvm_config_db#(virtual my_if)::set(null,"uvm_test_top","vif",input_if);
+	uvm_config_db#(virtual my_if)::set(null,"uvm_test_top.drv","vif",input_if);
 //	uvm_config_db#(virtual my_if)::set(null,"uvm_test_top","vif2",output_if);
 end
 //时钟
