@@ -34,17 +34,15 @@ initial begin
 //	$dumpvars(0, top_tb.input_if);
 //	$dumpvars(0, top_tb.output_if);
 end
-//factory机制，实例化并自动执行
-initial begin
-	run_test("my_env");	//实例名字是uvm_test_top
-end 
 
-//config_db机制set寄信操作
 initial begin
+	//config_db机制set寄信操作
 	//把input_if发送给uvm_test_top
-	uvm_config_db#(virtual my_if)::set(null,"uvm_test_top.drv","vif",input_if);
-	uvm_config_db#(virtual my_if)::set(null,"uvm_test_top.i_mon","vif",input_if);
-	uvm_config_db#(virtual my_if)::set(null,"uvm_test_top.o_mon","vif",output_if);
+	uvm_config_db#(virtual my_if)::set(null,"uvm_test_top.i_agt.drv","vif",input_if);
+	uvm_config_db#(virtual my_if)::set(null,"uvm_test_top.i_agt.mon","vif",input_if);
+	uvm_config_db#(virtual my_if)::set(null,"uvm_test_top.o_agt.mon","vif",output_if);
+	//factory机制，实例化并自动执行
+	run_test("my_env");	//实例名字是uvm_test_top
 end
 //时钟
 initial begin

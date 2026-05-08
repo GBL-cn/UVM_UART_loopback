@@ -9,6 +9,7 @@ my_if.sv
 my_transaction.sv
 my_monitor.sv
 my_driver.sv
+my_agent.sv
 top_tb.sv
 my_env.sv
 
