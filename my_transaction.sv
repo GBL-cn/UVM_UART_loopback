@@ -2,8 +2,8 @@
 `include "uvm_macros.svh"
 import uvm_pkg::*;
 class my_transaction extends uvm_sequence_item;
-	rand bit[47:0] damc;//以太网目的地址
-	rand bit[47:0] samc;//以太网源地址
+	rand bit[47:0] dmac;//以太网目的地址
+	rand bit[47:0] smac;//以太网源地址
 	rand bit[15:0] enther_type;//以太网类型
 	rand byte pload[];//携带数据大小
 	rand bit[31:0] crc;//校验值
@@ -15,12 +15,22 @@ class my_transaction extends uvm_sequence_item;
 	function bit[31:0] calc_crc();//空函数占位
 		return 32'h0;
 	endfunction
-	function void post_rendomize();//随机化后自动执行
+	function void post_randomize();//随机化后自动执行
 		crc = calc_crc;
 	endfunction
 	`uvm_object_utils(my_transaction)//factory注册
-	function new(string name = "my_tranction");
+	function new(string name = "my_transaction");
 		super.new(name);
+	endfunction
+
+	function void my_print();
+		$display("dmac = %0h",dmac);
+		$display("smac = %0h",smac);
+		$display("enther_type = %0h",enther_type);
+		for(int i=0;i<pload.size;i++)begin
+			$display("pload[%0d] = %0h",i,pload[i]);
+		end
+		$display("crc = %0h",crc);
 	endfunction
 
 endclass

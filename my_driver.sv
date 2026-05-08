@@ -43,7 +43,7 @@ task my_driver::drive_one_pkt(my_transaction tr);
 	bit [47:0] tmp_data;
 	bit [7:0] data_q[$];
 //push dmac to data_q
-	tmp_data = tr.damc;
+	tmp_data = tr.dmac;
 	for(int i=0;i<6;i++)begin
 		data_q.push_back(tmp_data[7:0]);
 		tmp_data = (tmp_data >> 8);

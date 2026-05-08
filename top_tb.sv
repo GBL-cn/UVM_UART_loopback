@@ -43,7 +43,8 @@ end
 initial begin
 	//把input_if发送给uvm_test_top
 	uvm_config_db#(virtual my_if)::set(null,"uvm_test_top.drv","vif",input_if);
-//	uvm_config_db#(virtual my_if)::set(null,"uvm_test_top","vif2",output_if);
+	uvm_config_db#(virtual my_if)::set(null,"uvm_test_top.i_mon","vif",input_if);
+	uvm_config_db#(virtual my_if)::set(null,"uvm_test_top.o_mon","vif",output_if);
 end
 //时钟
 initial begin
