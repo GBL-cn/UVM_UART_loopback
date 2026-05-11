@@ -1,7 +1,6 @@
-//`timescale 1ns/1ps
+//引入UVM库
 `include "uvm_macros.svh"
 import uvm_pkg::*;
-//`include "my_driver.sv"
 
 module top_tb;
 	reg clk;
@@ -31,13 +30,11 @@ dut my_dut(
 initial begin
   $dumpfile("wave.vcd");
   $dumpvars(0, top_tb);
-//	$dumpvars(0, top_tb.input_if);
-//	$dumpvars(0, top_tb.output_if);
 end
 
 initial begin
 	//config_db机制set寄信操作
-	//把input_if发送给uvm_test_top
+	//把input_if发送给driver和monitor，output_if发送给monitor
 	uvm_config_db#(virtual my_if)::set(null,"uvm_test_top.i_agt.drv","vif",input_if);
 	uvm_config_db#(virtual my_if)::set(null,"uvm_test_top.i_agt.mon","vif",input_if);
 	uvm_config_db#(virtual my_if)::set(null,"uvm_test_top.o_agt.mon","vif",output_if);

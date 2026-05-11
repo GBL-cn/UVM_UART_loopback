@@ -12,10 +12,9 @@ class my_driver extends uvm_driver;	//class
 	virtual function void build_phase(uvm_phase phase);
 		super.build_phase(phase);
 		`uvm_info("my_driver","build_phase is called",UVM_LOW);	
-		if(!uvm_config_db#(virtual my_if)::get(this,"","vif",vif))
+		if(!uvm_config_db#(virtual my_if)::get(this,"","vif",vif))		//收信
 			`uvm_fatal("my_driver","virtual interface must be set for vif!!!");//打印并结束仿真
-//		if(!uvm_config_db#(virtual my_if)::get(this,"","vif2",vif2))
-//			`uvm_fatal("my_driver","virtual interface must be set for vif!!!");//打印并结束仿真
+
 	endfunction
 
 	extern virtual task main_phase(uvm_phase phase);	//main_phase
@@ -42,6 +41,7 @@ endtask
 task my_driver::drive_one_pkt(my_transaction tr);
 	bit [47:0] tmp_data;
 	bit [7:0] data_q[$];
+//数据放入队列
 //push dmac to data_q
 	tmp_data = tr.dmac;
 	for(int i=0;i<6;i++)begin
@@ -63,43 +63,15 @@ task my_driver::drive_one_pkt(my_transaction tr);
 
 	`uvm_info("my_driver","begin to drive one pkt",UVM_LOW);
 	repeat(3) @(posedge vif.clk);
-
+//数据发送
 	while(data_q.size() > 0)begin
 		@(posedge vif.clk);
 		vif.valid <= 1'b1;
 		vif.data <= data_q.pop_front();
 	end
-
+//发送结束
 	@(posedge vif.clk);
 	vif.valid <= 1'b0;
 	`uvm_info("my_driver","end drive one pkt",UVM_LOW); 
 endtask
 
-/*
-task my_driver::main_phase(uvm_phase phase);
-	phase.raise_objection(this);			//raise_objection
-	`uvm_info("my_driver","main_phase is called",UVM_LOW);
-
-//调试
-	 `uvm_info("DEBUG", $sformatf("vif is %s", vif===null ? "NULL" : "GOOD"), UVM_LOW)
-	 `uvm_info("DEBUG", $sformatf("vif.clk = %b", vif.clk), UVM_LOW)
-   `uvm_info("DEBUG", $sformatf("vif.rst_n = %b", vif.rst_n), UVM_LOW)
-
-	vif.data <= 8'd0;
-	vif.valid <= 1'b0;
-	while(!vif.rst_n)	begin
-		`uvm_info("my_driver","vif.rst_n is low",UVM_LOW);
-		@(posedge vif.clk);
-	end
-	`uvm_info("my_driver","vif.rst_n is high",UVM_LOW);
-	for(int i=1;i<256;i++)begin
-		@(posedge vif.clk);
-		vif.data <= $urandom_range(0,255);
-		vif.valid <= 1'b1;
-//		`uvm_info("my_driver","data is drived",UVM_LOW)
-	end
-	@(posedge vif.clk);
-	vif.valid <= 1'b0;
-	phase.drop_objection(this);			//drop_objection
-endtask
-*/
