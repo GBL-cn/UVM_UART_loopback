@@ -35,6 +35,7 @@ task my_driver::main_phase(uvm_phase phase);
 		assert(tr.randomize() with {pload.size == 200;});
 		drive_one_pkt(tr);
 	end
+	#3000
 	phase.drop_objection(this);			//drop_objection
 endtask
 //发包

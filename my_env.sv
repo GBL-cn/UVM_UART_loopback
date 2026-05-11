@@ -2,11 +2,15 @@
 import uvm_pkg::*;				//引入UVM
 
 class my_env extends uvm_env;
-	my_agent i_agt;
-	my_agent o_agt; 
-	my_model mdl;
+	my_agent 			i_agt;
+	my_agent 			o_agt; 
+	my_model 			mdl;
+	my_scoreboard scd;
+	`uvm_component_utils(my_env)
 
-	uvm_tlm_analysis_fifo #(my_transaction) agt_mdl_fifo;//定义一个fifo
+	uvm_tlm_analysis_fifo #(my_transaction) agt_mdl_fifo;//agent到model的FIFO
+	uvm_tlm_analysis_fifo #(my_transaction) mdl_scd_fifo;//model到scoreboard的FIFO
+	uvm_tlm_analysis_fifo #(my_transaction) agt_scd_fifo;//agent到scoreboard的FIFO
 
 	function new(string name = "my_env",uvm_component parent);
 		super.new(name,parent);
@@ -16,19 +20,28 @@ class my_env extends uvm_env;
 		super.build_phase(phase);
 		i_agt = my_agent::type_id::create("i_agt",this);	//例化
 		o_agt = my_agent::type_id::create("o_agt",this);
-		mdl = my_model::type_id::create("mdl",this);
+		mdl 	= my_model::type_id::create("mdl",this);
+		scd 	= my_scoreboard::type_id::create("scd",this);
 		agt_mdl_fifo = new("agt_mdl_fifo",this);
-		i_agt.is_active = UVM_ACTIVE;				//设置工作模式
+		mdl_scd_fifo = new("mdl_scd_fifo",this);
+		agt_scd_fifo = new("agt_scd_fifo",this);
+		i_agt.is_active = UVM_ACTIVE;											//设置工作模式
 		o_agt.is_active = UVM_PASSIVE;
 	endfunction
 
-	`uvm_component_utils(my_env)
 
+//收发包连接到fifo
 	function void connect_phase(uvm_phase phase);
 		super.connect_phase(phase);
-		//收发包连接到fifo
+		//agent到model
 		i_agt.ap.connect(agt_mdl_fifo.analysis_export);
 		mdl.port.connect(agt_mdl_fifo.blocking_get_export);
+		//model到scoreboard
+		mdl.ap.connect(mdl_scd_fifo.analysis_export);
+		scd.exp_port.connect(mdl_scd_fifo.blocking_get_export);
+		//agent到scoreboard
+		o_agt.ap.connect(agt_scd_fifo.analysis_export);
+		scd.act_port.connect(agt_scd_fifo.blocking_get_export);
 	endfunction
 	
 endclass

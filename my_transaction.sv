@@ -44,4 +44,24 @@ class my_transaction extends uvm_sequence_item;
 		end
 		crc = tr.crc;
 	endfunction
+
+	function bit my_compare(my_transaction tr);	//tr和this比较
+		bit result;
+		if(tr == null)
+			`uvm_fatal("my_transaction","tr is null");
+		result = ((dmac == tr.dmac) && 
+							(smac == tr.smac) &&
+							(enther_type == tr.enther_type) &&
+							(crc == tr.crc));
+		if(pload.size() != tr.pload.size())
+			result = 0;
+		else 
+			for(int i = 0;i<pload.size();i++)begin
+				if(pload[i] != tr.pload[i])begin
+					result = 0;
+					break;
+				end
+			end
+		return result;
+	endfunction
 endclass
