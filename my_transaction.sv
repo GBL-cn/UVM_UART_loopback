@@ -2,28 +2,37 @@
 `include "uvm_macros.svh"
 import uvm_pkg::*;
 class my_transaction extends uvm_sequence_item;
-	rand bit[47:0] dmac;//以太网目的地址
-	rand bit[47:0] smac;//以太网源地址
-	rand bit[15:0] enther_type;//以太网类型
-	rand byte pload[];//携带数据大小
-	rand bit[31:0] crc;//校验值
+	rand bit[47:0] 	dmac;					//以太网目的地址
+	rand bit[47:0] 	smac;					//以太网源地址
+	rand bit[15:0] 	enther_type;	//以太网类型
+	rand byte 			pload[];			//携带数据大小
+	rand bit[31:0] 	crc;					//校验值
 
 	constraint pload_cons{
 		pload.size >= 46;
 		pload.size <= 1500;
 }
-	function bit[31:0] calc_crc();//空函数占位
+	function bit[31:0] calc_crc();		//空函数占位
 		return 32'h0;
 	endfunction
-	function void post_randomize();//随机化后自动执行
+	function void post_randomize();		//随机化后自动执行
 		crc = calc_crc;
 	endfunction
-	`uvm_object_utils(my_transaction)//factory注册
+	//`uvm_object_utils(my_transaction)	//factory注册
 	function new(string name = "my_transaction");
 		super.new(name);
 	endfunction
-
-	function void my_print();		//数据打印
+	//factory注册
+	//field_automation机制，使用uvm_field提供copy,compare,print,pack,unpack
+	`uvm_object_utils_begin(my_transaction)
+		`uvm_field_int(dmac,UVM_ALL_ON)
+		`uvm_field_int(smac,UVM_ALL_ON)
+		`uvm_field_int(enther_type,UVM_ALL_ON)
+		`uvm_field_array_int(pload,UVM_ALL_ON)
+		`uvm_field_int(crc,UVM_ALL_ON)
+	`uvm_object_utils_end
+/*
+	function void my_print();									//数据打印
 		$display("dmac = %0h",dmac);
 		$display("smac = %0h",smac);
 		$display("enther_type = %0h",enther_type);
@@ -64,4 +73,5 @@ class my_transaction extends uvm_sequence_item;
 			end
 		return result;
 	endfunction
+*/
 endclass

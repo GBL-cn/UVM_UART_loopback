@@ -31,6 +31,37 @@ task my_monitor::main_phase(uvm_phase phase);
 endtask
 //将接口的硬件信号打包
 task my_monitor::collect_one_pkt(my_transaction tr);
+	byte unsigned data_q[$];		//接口数据存放队列
+	byte unsigned data_array[];	//打包用定长动态数组
+	logic [7:0] data;
+	logic valid = 0;
+	int data_size;
+
+	while(1)begin		//等待数据
+		@(posedge vif.clk);
+		if(vif.valid) break;
+	end
+
+		`uvm_info("my_monitor","begin to collect one pkt",UVM_LOW);
+	while(vif.valid)begin		//数据存放
+		data_q.push_back(vif.data);
+		@(posedge vif.clk);
+	end
+
+	data_size = data_q.size();
+	data_array = new[data_size];
+	for(int i=0;i<data_size;i++)begin
+		data_array[i] = data_q[i];
+	end
+	tr.pload = new[data_size - 18];//动态数组要提前知道大小才能打包
+	data_size = tr.unpack_bytes(data_array)/8;
+	`uvm_info("my_monitor","end collect one pkt,print it:",UVM_LOW);
+	tr.print();
+endtask
+
+/*
+//将接口的硬件信号打包
+task my_monitor::collect_one_pkt(my_transaction tr);
 	bit [7:0] data_q[$];
 	int psize;
 	while(1)begin		//等待数据
@@ -57,6 +88,7 @@ task my_monitor::collect_one_pkt(my_transaction tr);
 	end
 
 	`uvm_info("my_monitor","end collect one pkt,print it:",UVM_LOW);
-	tr.my_print();
+	tr.print();
 
 endtask
+*/

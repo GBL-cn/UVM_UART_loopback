@@ -38,6 +38,26 @@ task my_driver::main_phase(uvm_phase phase);
 	#3000
 	phase.drop_objection(this);			//drop_objection
 endtask
+//使用field_automation机制,拆包发送
+task my_driver::drive_one_pkt(my_transaction tr);
+	byte unsigned data_q[];
+	int data_size;
+	//拆包
+	data_size = tr.pack_bytes(data_q)/8;
+	`uvm_info("my_driver","begin to drive one pkt",UVM_LOW);
+	repeat(3) @(posedge vif.clk);
+	//发送数据
+	for(int i=0;i<data_size;i++)begin
+		@(posedge vif.clk);
+		vif.valid <= 1'b1;
+		vif.data <= data_q[i];
+	end
+	//发送结束
+	@(posedge vif.clk);
+	vif.valid <= 1'b0;
+	`uvm_info("my_driver","end drive one pkt",UVM_LOW); 
+endtask
+/*
 //发包
 task my_driver::drive_one_pkt(my_transaction tr);
 	bit [47:0] tmp_data;
@@ -75,4 +95,4 @@ task my_driver::drive_one_pkt(my_transaction tr);
 	vif.valid <= 1'b0;
 	`uvm_info("my_driver","end drive one pkt",UVM_LOW); 
 endtask
-
+*/
