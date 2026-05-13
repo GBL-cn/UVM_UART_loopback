@@ -10,7 +10,7 @@ class my_transaction extends uvm_sequence_item;
 
 	constraint pload_cons{
 		pload.size >= 46;
-		pload.size <= 1500;
+		pload.size <= 200;	//加快仿真速度换成200，之前是1500
 }
 	function bit[31:0] calc_crc();		//空函数占位
 		return 32'h0;

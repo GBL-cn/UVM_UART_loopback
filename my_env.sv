@@ -5,7 +5,7 @@ class my_env extends uvm_env;
 	my_agent 			i_agt;
 	my_agent 			o_agt; 
 	my_model 			mdl;
-	my_scoreboard scd;
+	my_scoreboard 	 scd;
 	`uvm_component_utils(my_env)
 
 	uvm_tlm_analysis_fifo #(my_transaction) agt_mdl_fifo;//agent到model的FIFO
@@ -43,5 +43,13 @@ class my_env extends uvm_env;
 		o_agt.ap.connect(agt_scd_fifo.analysis_export);
 		scd.act_port.connect(agt_scd_fifo.blocking_get_export);
 	endfunction
-	
+	//启用sequence
+	task main_phase(uvm_phase phase);
+		my_sequence seq;
+		phase.raise_objection(this);
+		seq = my_sequence::type_id::create("seq");
+		seq.start(i_agt.sqr);		//将产生的数据包交给sequencer
+		phase.drop_objection(this);
+	endtask
+
 endclass

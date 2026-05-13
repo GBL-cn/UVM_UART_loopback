@@ -1,0 +1,23 @@
+`include "uvm_macros.svh"
+import uvm_pkg::*;				//引入UVM
+
+class my_sequence extends uvm_sequence#(my_transaction);	
+	my_transaction m_trans;			
+	
+	function new(string name = "my_sequence");
+		super.new(name);					
+	endfunction
+	`uvm_object_utils(my_sequence)		
+	
+	virtual task body();	//sequence 启动后自动执行
+		repeat (10)begin	//10个包
+			`uvm_do(m_trans)	//创建m_trans，随机化，交给sequencer，等待driver发完再继续下一步
+			//`uvm_do_with(m_trans,{pload.size == 200;})
+		end
+		#1000;
+	endtask
+
+	
+endclass
+
+
