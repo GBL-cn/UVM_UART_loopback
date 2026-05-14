@@ -35,11 +35,11 @@ end
 initial begin
 	//config_db机制set寄信操作
 	//把input_if发送给driver和monitor，output_if发送给monitor
-	uvm_config_db#(virtual my_if)::set(null,"uvm_test_top.i_agt.drv","vif",input_if);
-	uvm_config_db#(virtual my_if)::set(null,"uvm_test_top.i_agt.mon","vif",input_if);
-	uvm_config_db#(virtual my_if)::set(null,"uvm_test_top.o_agt.mon","vif",output_if);
+	uvm_config_db#(virtual my_if)::set(null,"uvm_test_top.env.i_agt.drv","vif",input_if);
+	uvm_config_db#(virtual my_if)::set(null,"uvm_test_top.env.i_agt.mon","vif",input_if);
+	uvm_config_db#(virtual my_if)::set(null,"uvm_test_top.env.o_agt.mon","vif",output_if);
 	//factory机制，实例化并自动执行
-	run_test("my_env");	//实例名字是uvm_test_top
+	run_test("base_test");	//实例名字是uvm_test_top
 end
 //时钟
 initial begin

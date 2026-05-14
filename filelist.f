@@ -19,6 +19,7 @@ my_sequence.sv
 # 4. 容器组件（依赖叶节点）
 my_agent.sv
 my_env.sv
+base_test.sv
 
 # 5. 顶层（依赖所有）
 top_tb.sv
