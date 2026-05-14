@@ -10,4 +10,5 @@ verdiLog/
 vfastLog/
 wave.vcd
 wave.vcd.fsdb
-
+*.gitignore
+*.log

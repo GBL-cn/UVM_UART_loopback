@@ -10,11 +10,17 @@ class my_sequence extends uvm_sequence#(my_transaction);
 	`uvm_object_utils(my_sequence)		
 	
 	virtual task body();	//sequence 启动后自动执行
+		if(starting_phase != null)
+			starting_phase.raise_objection(this);
+	
 		repeat (10)begin	//10个包
 			`uvm_do(m_trans)	//创建m_trans，随机化，交给sequencer，等待driver发完再继续下一步
 			//`uvm_do_with(m_trans,{pload.size == 200;})
 		end
 		#1000;
+
+		if(starting_phase != null)
+			starting_phase.drop_objection(this);
 	endtask
 
 	

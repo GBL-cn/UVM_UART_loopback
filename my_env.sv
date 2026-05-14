@@ -27,8 +27,9 @@ class my_env extends uvm_env;
 		agt_scd_fifo = new("agt_scd_fifo",this);
 		i_agt.is_active = UVM_ACTIVE;											//设置工作模式
 		o_agt.is_active = UVM_PASSIVE;
+		//使用default_sequence启动sequence
+		uvm_config_db#(uvm_object_wrapper)::set(this,"i_agt.sqr.main_phase","default_sequence",my_sequence::type_id::get());
 	endfunction
-
 
 //收发包连接到fifo
 	function void connect_phase(uvm_phase phase);
@@ -43,13 +44,16 @@ class my_env extends uvm_env;
 		o_agt.ap.connect(agt_scd_fifo.analysis_export);
 		scd.act_port.connect(agt_scd_fifo.blocking_get_export);
 	endfunction
+	
 	//启用sequence
 	task main_phase(uvm_phase phase);
+		
 		my_sequence seq;
 		phase.raise_objection(this);
 		seq = my_sequence::type_id::create("seq");
 		seq.start(i_agt.sqr);		//将产生的数据包交给sequencer
 		phase.drop_objection(this);
+	
 	endtask
-
+	
 endclass
