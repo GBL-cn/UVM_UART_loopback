@@ -48,11 +48,11 @@ class my_env extends uvm_env;
 	//启用sequence
 	task main_phase(uvm_phase phase);
 		
-		my_sequence seq;
-		phase.raise_objection(this);
-		seq = my_sequence::type_id::create("seq");
-		seq.start(i_agt.sqr);		//将产生的数据包交给sequencer
-		phase.drop_objection(this);
+		// my_sequence seq;
+		// phase.raise_objection(this);
+		// seq = my_sequence::type_id::create("seq");
+		// seq.start(i_agt.sqr);		//将产生的数据包交给sequencer
+		// phase.drop_objection(this);
 	
 	endtask
 	
